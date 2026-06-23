@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyglot | Premium Translation Studio</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Translate text between multiple languages instantly using Polyglot, featuring speech-to-text, natural text-to-speech, translation history, and a modern glassmorphic interface.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo-container">
+            <i class="fa-solid fa-circle-nodes logo-icon"></i>
+            <span class="logo-text">Polyglot</span>
+        </div>
+        <div class="header-controls">
+            <!-- Theme Toggle Button -->
+            <button id="themeToggleBtn" class="icon-btn" data-tooltip="Switch Theme" aria-label="Toggle dark/light theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <!-- Toggle History Sidebar Button -->
+            <button id="historyToggleBtn" class="icon-btn" data-tooltip="Translation History" aria-label="Toggle history panel">
+                <i class="fa-solid fa-history"></i>
+            </button>
+        </div>
+    </header>
+    <!-- Main Workspace Container -->
+    <main>
+        <div class="app-wrapper full-width">
+            
+            <!-- Translation Studio Container -->
+            <div class="translator-container">
+                <div class="workspace-grid">
+                    
+                    <!-- Source Language Panel (Input) -->
+                    <div class="translate-panel">
+                        <div class="panel-header">
+                            <div class="select-wrapper">
+                                <select id="sourceLangSelect" aria-label="Source Language">
+                                    <option value="auto">Detect Language</option>
+                                    <!-- Options will be populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="api-status">
+                                <span id="apiStatusDot" class="status-dot"></span>
+                                <span id="apiStatusText">Ready</span>
+                            </div>
+                        </div>
+                        <div class="textarea-container">
+                            <textarea id="sourceTextarea" placeholder="Type or paste text to translate..."></textarea>
+                            <button id="clearInputBtn" class="clear-input-btn" data-tooltip="Clear text" aria-label="Clear source text">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="action-buttons">
+                                <!-- Voice input (Speech to Text) -->
+                                <button id="speechToTextBtn" class="action-btn" data-tooltip="Translate by Voice" aria-label="Voice input">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </button>
+                                <!-- Audio visualizer for voice recording -->
+                                <div id="recordingVisualizer" class="audio-visualizer">
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                </div>
+                            </div>
+                            <div class="character-counter">
+                                <span id="sourceCharCount">0</span> / 5000
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Target Language Panel (Output) -->
+                    <div class="translate-panel">
+                        <div class="panel-header">
+                            <div class="select-wrapper">
+                                <select id="targetLangSelect" aria-label="Target Language">
+                                    <!-- Options will be populated dynamically -->
+                                </select>
+                            </div>
+                            <!-- Swapping Languages in-between -->
+                            <div class="swap-btn-container">
+                                <button id="swapLanguagesBtn" class="swap-btn" data-tooltip="Swap Languages" aria-label="Swap source and target languages">
+                                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="textarea-container">
+                            <div id="targetOutputDiv" class="translated-output placeholder">Translation will appear here...</div>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="action-buttons">
+                                <!-- Copy Translation -->
+                                <button id="copyTranslationBtn" class="action-btn" data-tooltip="Copy Translation" aria-label="Copy to clipboard">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                                <!-- Read Out Loud (Text to Speech) -->
+                                <button id="textToSpeechBtn" class="action-btn" data-tooltip="Listen" aria-label="Read translation out loud">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <!-- Audio visualizer for audio playback -->
+                                <div id="playbackVisualizer" class="audio-visualizer">
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                    <span class="audio-bar"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Submit Button Row (Auto-translate trigger or fallback click) -->
+                <div class="submit-btn-row">
+                    <button id="translateSubmitBtn" class="translate-trigger-btn">
+                        Translate <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Sidebar Translation History Drawer -->
+            <div id="historyDrawerCard" class="glass-card history-drawer hidden">
+                <div class="drawer-header">
+                    <span class="drawer-title">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Recent Activity
+                    </span>
+                    <button id="clearHistoryBtn" class="clear-history-btn" disabled>Clear All</button>
+                </div>
+                <div id="historyListContainer" class="history-list">
+                    <!-- History entries will be generated dynamically -->
+                    <div class="history-empty">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>No recent translations. Start translating to build history!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Polyglot Translation Studio. Powered by MyMemory Language Services and Web Speech Technology.</p>
+    </footer>
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+    <!-- Scripts -->
+    <script src="languages.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

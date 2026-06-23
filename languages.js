@@ -1,0 +1,21 @@
+const languages = {
+    "en": { name: "English", code: "en", locale: "en-US" },
+    "es": { name: "Spanish", code: "es", locale: "es-ES" },
+    "fr": { name: "French", code: "fr", locale: "fr-FR" },
+    "de": { name: "German", code: "de", locale: "de-DE" },
+    "it": { name: "Italian", code: "it", locale: "it-IT" },
+    "ja": { name: "Japanese", code: "ja", locale: "ja-JP" },
+    "ko": { name: "Korean", code: "ko", locale: "ko-KR" },
+    "zh": { name: "Chinese (Simplified)", code: "zh", locale: "zh-CN" },
+    "hi": { name: "Hindi", code: "hi", locale: "hi-IN" },
+    "ar": { name: "Arabic", code: "ar", locale: "ar-SA" },
+    "pt": { name: "Portuguese", code: "pt", locale: "pt-PT" },
+    "ru": { name: "Russian", code: "ru", locale: "ru-RU" },
+    "nl": { name: "Dutch", code: "nl", locale: "nl-NL" },
+    "tr": { name: "Turkish", code: "tr", locale: "tr-TR" },
+    "vi": { name: "Vietnamese", code: "vi", locale: "vi-VN" },
+    "sv": { name: "Swedish", code: "sv", locale: "sv-SE" },
+    "pl": { name: "Polish", code: "pl", locale: "pl-PL" },
+    "he": { name: "Hebrew", code: "he", locale: "he-IL" },
+    "el": { name: "Greek", code: "el", locale: "el-GR" }
+};
